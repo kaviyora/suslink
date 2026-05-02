@@ -1,0 +1,27 @@
+# Credentials and Secrets
+.env
+env
+**/client_secret.json
+**/config.json
+
+# Data and CSVs
+*.csv
+csv
+data/
+app/history.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Logs
+*.log
+app/watcher.log
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+

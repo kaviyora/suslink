@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Logs | Suslink AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7c3aed',
+                        accent: '#a78bfa',
+                        dark: '#0b0f1a',
+                        success: '#22c55e',
+                        warning: '#f59e0b',
+                        danger: '#ef4444',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark text-slate-200 min-h-screen flex font-[Poppins]">
+
+    <!-- Sidebar -->
+    <aside class="w-72 glass-panel border-r border-white/5 flex flex-col fixed h-full z-50">
+        <div class="p-8 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center border border-primary/30 shadow-[0_0_20px_rgba(124,58,237,0.2)]">
+                <span class="material-symbols-outlined text-primary text-3xl">shield</span>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-xl font-bold tracking-tight text-white">Suslink</span>
+                <span class="text-[10px] uppercase tracking-[0.3em] text-primary font-bold">AI Defense</span>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-6 py-4 space-y-3">
+            <a href="/" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <span class="material-symbols-outlined group-hover:text-primary transition-colors">dashboard</span>
+                Dashboard
+            </a>
+            <a href="/scanner" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <span class="material-symbols-outlined group-hover:text-primary transition-colors">radar</span>
+                Scan Email
+            </a>
+            <a href="/history" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-primary text-white font-semibold shadow-[0_0_20px_rgba(124,58,237,0.4)] transition-all">
+                <span class="material-symbols-outlined">history</span>
+                Security Logs
+            </a>
+            <a href="/settings" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+                System Config
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-72 p-10">
+        
+        <header class="flex justify-between items-end mb-12 animate-fade-in">
+            <div>
+                <h1 class="text-4xl font-bold text-white mb-2 tracking-tight">Security Audit Logs</h1>
+                <p class="text-slate-500 text-sm font-medium">Historical forensic records of all detection events.</p>
+            </div>
+            <div class="flex gap-6">
+                <div class="relative group">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-lg transition-colors group-focus-within:text-primary">search</span>
+                    <input type="text" id="search" onkeyup="filterTable()" class="bg-white/5 border border-white/10 rounded-2xl pl-12 pr-6 py-3 text-sm text-white focus:outline-none focus:border-primary/50 focus:bg-white/10 transition-all w-80 font-medium" placeholder="Search forensic records...">
+                </div>
+                <div class="relative">
+                    <select id="filter" onchange="filterTable()" class="appearance-none bg-white/5 border border-white/10 rounded-2xl pl-6 pr-12 py-3 text-sm text-slate-300 focus:outline-none focus:border-primary/50 focus:bg-white/10 transition-all font-bold cursor-pointer uppercase tracking-wider">
+                        <option value="all">Global Logs</option>
+                        <option value="PHISHING" class="text-danger">Critical Only</option>
+                        <option value="SUSPICIOUS" class="text-warning">Anomalies</option>
+                        <option value="SAFE" class="text-success">Clean Records</option>
+                    </select>
+                    <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">expand_more</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="glass overflow-hidden animate-fade-in" style="animation-delay: 0.1s">
+            <div class="overflow-x-auto p-4">
+                <table class="w-full text-left glass-table">
+                    <thead>
+                        <tr class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold">
+                            <th class="px-6 py-4">Timestamp</th>
+                            <th class="px-6 py-4">Source Identity</th>
+                            <th class="px-6 py-4">Subject Vector</th>
+                            <th class="px-6 py-4">Risk Index</th>
+                            <th class="px-6 py-4 text-right">Verdict</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        {% for email in history|reverse %}
+                        <tr class="group animate-fade-in" data-result="{{ email.result }}">
+                            <td class="px-6 py-4">
+                                <span class="text-[11px] text-slate-500 font-mono font-bold">{{ email.time }}</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">
+                                        {{ (email.sender|default('?'))[0]|upper }}
+                                    </div>
+                                    <span class="text-sm font-semibold text-slate-200 group-hover:text-white transition-colors truncate max-w-[180px]">{{ email.sender }}</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="text-xs text-slate-400 group-hover:text-slate-300 transition-colors truncate max-w-[300px] block font-medium">{{ email.subject }}</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="flex-1 h-1 bg-white/5 rounded-full overflow-hidden min-w-[100px]">
+                                        <div class="h-full bg-primary/50 shadow-[0_0_10px_rgba(124,58,237,0.5)]" style="width: {{ (email.combined_score * 100)|int }}%"></div>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-400">{{ (email.combined_score * 100)|int }}%</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <span class="badge text-[10px]
+                                    {% if email.result == 'PHISHING' %}badge-danger
+                                    {% elif email.result == 'SUSPICIOUS' %}badge-warning
+                                    {% else %}badge-safe{% endif %}">
+                                    {{ email.result }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function filterTable() {
+            const query = document.getElementById('search').value.toLowerCase();
+            const filter = document.getElementById('filter').value;
+            const rows = document.querySelectorAll('#history-body tr');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                const result = row.dataset.result;
+                const matchesSearch = text.includes(query);
+                const matchesFilter = filter === 'all' || result === filter;
+
+                if (matchesSearch && matchesFilter) {
+                    row.style.display = '';
+                    row.classList.add('animate-fade-in');
+                } else {
+                    row.style.display = 'none';
+                    row.classList.remove('animate-fade-in');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

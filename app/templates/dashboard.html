@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suslink | AI Cybersecurity Command</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7c3aed',
+                        accent: '#a78bfa',
+                        dark: '#0b0f1a',
+                        success: '#22c55e',
+                        warning: '#f59e0b',
+                        danger: '#ef4444',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark text-slate-200 min-h-screen flex font-[Poppins]">
+
+    <!-- Sidebar -->
+    <aside class="w-72 glass-panel border-r border-white/5 flex flex-col fixed h-full z-50">
+        <div class="p-8 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center border border-primary/30 shadow-[0_0_20px_rgba(124,58,237,0.2)]">
+                <span class="material-symbols-outlined text-primary text-3xl">shield</span>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-xl font-bold tracking-tight text-white">Suslink</span>
+                <span class="text-[10px] uppercase tracking-[0.3em] text-primary font-bold">AI Defense</span>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-6 py-4 space-y-3">
+            <a href="/" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-primary text-white font-semibold shadow-[0_0_20px_rgba(124,58,237,0.4)] transition-all">
+                <span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+            <a href="/scanner" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <span class="material-symbols-outlined group-hover:text-primary transition-colors">radar</span>
+                Scan Email
+            </a>
+            <a href="/history" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <span class="material-symbols-outlined group-hover:text-primary transition-colors">history</span>
+                Security Logs
+            </a>
+            <a href="/settings" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                <span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+                System Config
+            </a>
+        </nav>
+
+        <div class="p-6 mt-auto">
+            <div class="glass p-5 rounded-3xl border-primary/10 bg-gradient-to-br from-primary/5 to-transparent">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="pulse-indicator bg-success"></div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-300">System Secure</span>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-relaxed font-medium">Neural engine active. Monitoring incoming streams for anomalies.</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-72 p-10">
+        
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-12 animate-fade-in">
+            <div>
+                <h1 class="text-4xl font-bold text-white mb-2 tracking-tight">Security Command Center</h1>
+                <p class="text-slate-500 text-sm font-medium">Global threat intelligence and real-time AI analysis.</p>
+            </div>
+            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div id="watcher-badge" class="badge {{ 'badge-safe' if is_watching else 'bg-slate-800 text-slate-400 border border-white/5' }} py-2.5 px-5 shadow-lg flex items-center gap-2 transition-all duration-500">
+                    <span class="material-symbols-outlined text-sm">{{ 'check_circle' if is_watching else 'error' }}</span>
+                    <span class="font-bold tracking-wide">{{ 'Monitoring Active' if is_watching else 'Watcher Offline' }}</span>
+                </div>
+                <button id="watcher-toggle" onclick="toggleWatcher()" class="w-10 h-10 glass rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-primary/20 transition-all border border-white/10 group" title="Toggle Monitoring Engine">
+                    <span class="material-symbols-outlined text-xl group-active:scale-90 transition-transform">power_settings_new</span>
+                </button>
+            </div>
+                <div class="flex items-center gap-3 p-1.5 glass rounded-2xl pr-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold shadow-lg">
+                        JD
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xs font-bold text-white">Admin User</span>
+                        <span class="text-[10px] text-slate-500 font-bold uppercase">Superuser</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12" id="stats-container">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            
+            <!-- Intelligence Stream -->
+            <div class="lg:col-span-2 glass overflow-hidden flex flex-col animate-fade-in" style="animation-delay: 0.1s">
+                <div class="p-8 border-b border-white/5 flex justify-between items-center">
+                    <div class="flex flex-col">
+                        <h3 class="text-xl font-bold text-white">Intelligence Stream</h3>
+                        <p class="text-xs text-slate-500 font-medium mt-1">Real-time analysis of incoming communication</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button class="text-xs font-bold px-4 py-2 glass rounded-xl hover:bg-white/10 transition-all">All Logs</button>
+                        <button class="text-xs font-bold px-4 py-2 glass rounded-xl hover:bg-danger/10 text-danger transition-all">High Risk</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto p-4">
+                    <table class="w-full text-left glass-table">
+                        <thead>
+                            <tr class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold">
+                                <th class="px-6 py-4">Source Identity</th>
+                                <th class="px-6 py-4">Subject Vector</th>
+                                <th class="px-6 py-4">Threat Level</th>
+                                <th class="px-6 py-4 text-right">Verdict</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stream-body">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Distribution & AI -->
+            <div class="space-y-8 animate-fade-in" style="animation-delay: 0.2s">
+                <div class="glass p-8 relative overflow-hidden">
+                    <h3 class="text-xl font-bold text-white mb-8">Threat Distribution</h3>
+                    <div class="relative h-56 flex items-end justify-around gap-6 px-4">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent"></div>
+                        <div class="group relative flex-1 flex flex-col items-center gap-4">
+                            <div class="w-full bg-success/20 rounded-2xl transition-all duration-1000 relative overflow-hidden group-hover:bg-success/30" id="bar-safe" style="height: 0%">
+                                <div class="absolute inset-0 bg-gradient-to-t from-success/40 to-transparent"></div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Safe</span>
+                        </div>
+                        <div class="group relative flex-1 flex flex-col items-center gap-4">
+                            <div class="w-full bg-warning/20 rounded-2xl transition-all duration-1000 relative overflow-hidden group-hover:bg-warning/30" id="bar-suspicious" style="height: 0%">
+                                <div class="absolute inset-0 bg-gradient-to-t from-warning/40 to-transparent"></div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Warning</span>
+                        </div>
+                        <div class="group relative flex-1 flex flex-col items-center gap-4">
+                            <div class="w-full bg-danger/20 rounded-2xl transition-all duration-1000 relative overflow-hidden group-hover:bg-danger/30" id="bar-phishing" style="height: 0%">
+                                <div class="absolute inset-0 bg-gradient-to-t from-danger/40 to-transparent"></div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Alert</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 bg-gradient-to-br from-primary/10 via-transparent to-transparent border-primary/20">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary">psychology</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">AI Insights</h3>
+                    </div>
+                    <p class="text-sm text-slate-400 font-medium italic leading-relaxed mb-8" id="ai-insight">
+                        "Detecting unusual frequency of urgent keywords in incoming streams. Neural network maintaining 99.8% precision."
+                    </p>
+                    <button class="w-full py-4 rounded-2xl bg-primary text-white font-bold text-sm shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:shadow-[0_0_30px_rgba(124,58,237,0.5)] transition-all hover:scale-[1.02]">
+                        Generate Security Audit
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Detailed Modal -->
+    <div id="details-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-8">
+        <div class="absolute inset-0 bg-dark/90 backdrop-blur-xl" onclick="closeModal()"></div>
+        <div class="glass max-w-2xl w-full relative z-[101] overflow-hidden border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+            <div class="p-10 border-b border-white/5 flex justify-between items-start bg-gradient-to-br from-white/5 to-transparent">
+                <div class="space-y-4">
+                    <span id="modal-badge" class="badge text-xs px-4 py-1.5"></span>
+                    <h2 id="modal-subject" class="text-3xl font-bold text-white tracking-tight"></h2>
+                    <div class="flex items-center gap-3 text-slate-400 font-medium">
+                        <span class="material-symbols-outlined text-sm">alternate_email</span>
+                        <span id="modal-sender" class="text-sm"></span>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="p-3 glass rounded-2xl hover:bg-white/10 transition-all">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-10 space-y-10 max-h-[70vh] overflow-y-auto">
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-white/5 border border-white/5 flex flex-col items-center gap-2 group hover:bg-white/10 transition-all">
+                        <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Email Score</span>
+                        <div id="modal-email-score" class="text-3xl font-bold text-white group-hover:text-primary transition-colors"></div>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white/5 border border-white/5 flex flex-col items-center gap-2 group hover:bg-white/10 transition-all">
+                        <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">URL Score</span>
+                        <div id="modal-url-score" class="text-3xl font-bold text-white group-hover:text-primary transition-colors"></div>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white/5 border border-white/5 flex flex-col items-center gap-2 group hover:bg-white/10 transition-all">
+                        <span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Risk Index</span>
+                        <div id="modal-combined-score" class="text-3xl font-bold text-white group-hover:text-primary transition-colors"></div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">analytics</span>
+                        Neural Reasoning Path
+                    </h4>
+                    <div id="modal-reasons" class="grid grid-cols-1 gap-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/components.js') }}"></script>
+    <script>
+        async function refreshData() {
+            try {
+                const [statsRes, historyRes] = await Promise.all([
+                    fetch('/api/stats'),
+                    fetch('/api/history')
+                ]);
+                const stats = await statsRes.json();
+                const history = await historyRes.json();
+
+                // Render Stats
+                const statsContainer = document.getElementById('stats-container');
+                statsContainer.innerHTML = 
+                    UI.renderStatCard('Total Analysis', stats.total, 'total') +
+                    UI.renderStatCard('Critical Threats', stats.phishing, 'phishing') +
+                    UI.renderStatCard('Anomalies', stats.suspicious, 'suspicious') +
+                    UI.renderStatCard('Clean Verified', stats.safe, 'safe');
+
+                // Render Stream
+                const streamBody = document.getElementById('stream-body');
+                streamBody.innerHTML = history.slice(-8).reverse().map(UI.renderScanRow).join('');
+
+                // Update Charts
+                const max = Math.max(stats.phishing, stats.suspicious, stats.safe, 1);
+                document.getElementById('bar-phishing').style.height = (stats.phishing / max * 100) + '%';
+                document.getElementById('bar-suspicious').style.height = (stats.suspicious / max * 100) + '%';
+                document.getElementById('bar-safe').style.height = (stats.safe / max * 100) + '%';
+
+                // Update Watcher Badge
+                const badge = document.getElementById('watcher-badge');
+                if (stats.is_watching) {
+                    badge.className = 'badge badge-safe py-2.5 px-5 shadow-lg flex items-center gap-2 transition-all duration-500';
+                    badge.innerHTML = '<span class="material-symbols-outlined text-sm">check_circle</span> <span class="font-bold tracking-wide">Monitoring Active</span>';
+                } else {
+                    const errorMsg = stats.watcher_error ? `: ${stats.watcher_error}` : '';
+                    badge.className = 'badge bg-red-500/10 text-danger py-2.5 px-5 border border-red-500/20 shadow-lg flex items-center gap-2 transition-all duration-500';
+                    badge.innerHTML = `<span class="material-symbols-outlined text-sm">error</span> <span class="font-bold tracking-wide">Watcher Offline${errorMsg}</span>`;
+                }
+
+            } catch (error) {
+                console.error("Sync failed:", error);
+            }
+        }
+
+        async function toggleWatcher() {
+            const badge = document.getElementById('watcher-badge');
+            const btn = document.getElementById('watcher-toggle');
+            
+            badge.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">refresh</span> Processing...';
+            btn.disabled = true;
+
+            try {
+                // Get current status to decide action
+                const statsRes = await fetch('/api/stats');
+                const stats = await statsRes.json();
+                const action = stats.is_watching ? 'stop' : 'start';
+                
+                const res = await fetch(`/api/watcher/${action}`);
+                const data = await res.json();
+                
+                await refreshData();
+            } catch (error) {
+                console.error("Toggle failed:", error);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function viewDetails(encodedData) {
+            const data = JSON.parse(decodeURIComponent(escape(atob(encodedData))));
+            const modal = document.getElementById('details-modal');
+            const badge = document.getElementById('modal-badge');
+            
+            document.getElementById('modal-subject').innerText = data.subject;
+            document.getElementById('modal-sender').innerText = data.sender;
+            document.getElementById('modal-email-score').innerText = Math.round(data.email_score * 100) + '%';
+            document.getElementById('modal-url-score').innerText = Math.round(data.url_score * 100) + '%';
+            document.getElementById('modal-combined-score').innerText = Math.round(data.combined_score * 100) + '%';
+            document.getElementById('modal-reasons').innerHTML = UI.renderReasoning(data.reasons);
+
+            const statusConfig = {
+                PHISHING: { class: 'badge-danger', label: 'Critical Threat' },
+                SUSPICIOUS: { class: 'badge-warning', label: 'Suspicious Activity' },
+                SAFE: { class: 'badge-safe', label: 'Safe Verified' }
+            };
+            const config = statusConfig[data.result] || statusConfig.SAFE;
+            badge.className = `badge ${config.class} text-xs px-4 py-1.5`;
+            badge.innerText = config.label;
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('details-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        refreshData();
+        setInterval(refreshData, 5000);
+    </script>
+</body>
+</html>

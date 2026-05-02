@@ -1,0 +1,11 @@
+pandas
+scikit-learn
+xgboost
+joblib
+beautifulsoup4
+imaplib2
+flask
+shap
+jupyter
+matplotlib
+seaborn
