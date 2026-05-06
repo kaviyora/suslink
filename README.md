@@ -2,7 +2,7 @@
 
 # SUSLINK
 
-SusLink automatically scans incoming emails using AI, detects phishing attempts, and provides a risk score with an option for manual analysis.
+SusLink  is a AI-powered phishing detection system that automatically scans incoming emails and assigns a risk score with clear reasoning.
 
 
 ## Features
