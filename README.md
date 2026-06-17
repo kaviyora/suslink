@@ -66,4 +66,6 @@ Simple and clean UI for easy interaction
    http://127.0.0.1:5000/
    ```
 
-    
+## Demo    
+
+ https://github.com/user-attachments/assets/f747b7be-24c5-43b0-a86a-a7248f4906bf
